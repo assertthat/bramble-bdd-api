@@ -18,3 +18,10 @@ Feature: Payments API
     When I POST a card payment the bank declines
     Then the response status is 402
     And the order status is "Unpaid"
+
+  @BAPI-2
+  Scenario: The same payment can't be taken twice
+    Given order "BR-1042" has been paid
+    When I POST the same payment for order "BR-1042" again
+    Then the response status is 409
+    And the order is charged only once
